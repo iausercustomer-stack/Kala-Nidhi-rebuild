@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kala Nidhi — Smart Craft Cataloguing for Artisans</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body data-page="index">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">क</span>
+        <span class="brand-text">
+          <span class="brand-title">Kala Nidhi</span>
+          <span class="brand-subtitle">Smart Craft Cataloguing</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link" aria-current="page">Home</a>
+        <a href="buyer.html" class="nav-link">Browse Catalogue</a>
+        <a href="artisandashboard.html" class="nav-link">Artisan Workspace</a>
+        <a href="artisan_store.html" class="nav-link">Artisan Store</a>
+      </nav>
+      <div class="header-actions">
+        <a href="indexhindi.html" class="lang-pill" lang="hi">हिंदी</a>
+        <div id="header-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="supabase-config-banner" class="config-banner hidden" role="status">
+        <span data-banner-text></span>
+      </div>
+
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">Bilingual Digital Craft Catalogue</span>
+            <h1>Organised digital catalogues built for rural and marginalised artisans.</h1>
+            <p class="lead">
+              Kala Nidhi is designed to help artisans record handmade products with clear names, descriptions,
+              prices, and photographs in English or Hindi, while giving buyers a clean catalogue to explore.
+            </p>
+            <div class="btn-row">
+              <a href="signup.html" class="btn btn-primary">Register as Artisan</a>
+              <a href="buyer.html" class="btn btn-accent">Browse Buyer Catalogue</a>
+              <a href="buyer-signup.html" class="btn btn-secondary">Buyer Sign Up</a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Platform capabilities overview">
+            <h2>Designed for everyday mobile browsers</h2>
+            <p class="form-hint">
+              Lightweight static web pages with no app-store install required.
+            </p>
+            <div class="hero-craft-swatch">
+              <div class="swatch-tile">
+                <strong>Structured Listings</strong>
+                <span>Product name, description, price (INR), material, and dimensions.</span>
+              </div>
+              <div class="swatch-tile">
+                <strong>Camera &amp; Upload</strong>
+                <span>Capture craft photos directly in the browser or upload a file.</span>
+              </div>
+              <div class="swatch-tile">
+                <strong>English &amp; Hindi</strong>
+                <span>Dedicated bilingual screens plus MyMemory translation assistance.</span>
+              </div>
+              <div class="swatch-tile">
+                <strong>Voice Support</strong>
+                <span>Optional Web Speech dictation and read-aloud on supported browsers.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="journeys-heading">
+        <h2 id="journeys-heading">Choose your journey</h2>
+        <div class="grid-2">
+          <article class="card">
+            <h3>For Artisans</h3>
+            <p>
+              Create an artisan account to manage your personal craft catalogue, capture product photographs,
+              switch between draft and published listings, and share your store page.
+            </p>
+            <div class="btn-row">
+              <a href="artisandashboard.html" class="btn btn-primary">Open Artisan Workspace</a>
+              <a href="login.html" class="btn btn-secondary">Artisan Sign In</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>For Buyers &amp; Visitors</h3>
+            <p>
+              Explore published handmade items by category or keyword, view public artisan store profiles,
+              and translate product details between English and Hindi.
+            </p>
+            <div class="btn-row">
+              <a href="buyer.html" class="btn btn-teal">Explore Catalogue</a>
+              <a href="buyer-signup.html" class="btn btn-secondary">Create Buyer Account</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="sdg-heading">
+        <div class="card-subtle">
+          <h2 id="sdg-heading">Intended Social Alignment (Design Intent)</h2>
+          <p class="form-hint">
+            Kala Nidhi is an academic prototype (SIH26090) and frames its Sustainable Development Goal
+            alignment strictly as intended design contribution rather than measured outcomes:
+          </p>
+          <div class="grid-2">
+            <div>
+              <strong>SDG 8 &amp; SDG 10 (Primary Intent)</strong>
+              <p>Aims to support artisans in presenting handmade work online and lower language barriers to digital participation.</p>
+            </div>
+            <div>
+              <strong>SDG 9 &amp; SDG 12 (Supporting Intent)</strong>
+              <p>Applies lightweight web and managed cloud architecture to rural craft cataloguing with clearer product details.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>Kala Nidhi</strong> — Smart Cataloguing Mobile/Web App for Marginalised Artisans (SIH26090, Team KALA_NIDHI_C6K9)
+      </div>
+      <div>
+        BBDITM, Lucknow (affiliated to AKTU) • Catalogue platform only (no online checkout or payment processing).
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

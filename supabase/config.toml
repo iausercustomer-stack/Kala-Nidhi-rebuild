@@ -1,0 +1,42 @@
+# Kala Nidhi (SIH26090) — Supabase Local & Project Configuration
+# Standardised on Supabase PostgreSQL with Row-Level Security (RLS).
+
+project_id = "kala-nidhi-sih26090"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public", "storage"]
+extra_search_path = ["public"]
+max_rows = 1000
+
+[db]
+port = 54322
+major_version = 15
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:8080"
+additional_redirect_urls = [
+  "http://localhost:8080/index.html",
+  "http://localhost:8080/indexhindi.html",
+  "http://localhost:8080/login.html",
+  "http://localhost:8080/login_hindi.html",
+  "http://localhost:8080/artisandashboard.html",
+  "http://localhost:8080/buyer.html"
+]
+jwt_expiry = 3600
+enable_signup = true
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+
+[storage]
+enabled = true
+file_size_limit = "5MiB"

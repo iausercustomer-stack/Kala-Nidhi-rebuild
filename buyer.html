@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyer Catalogue — Kala Nidhi</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body data-page="buyer">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">क</span>
+        <span class="brand-text">
+          <span class="brand-title" data-en="Kala Nidhi" data-hi="कला निधि">Kala Nidhi</span>
+          <span class="brand-subtitle" data-en="Buyer Craft Catalogue" data-hi="खरीदार शिल्प कैटलॉग">Buyer Craft Catalogue</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link" data-en="Home" data-hi="मुख्य पृष्ठ">Home</a>
+        <a href="buyer.html" class="nav-link" aria-current="page" data-en="Browse Catalogue" data-hi="कैटलॉग देखें">Browse Catalogue</a>
+        <a href="artisandashboard.html" class="nav-link" data-en="Artisan Workspace" data-hi="कारीगर कार्यक्षेत्र">Artisan Workspace</a>
+        <a href="artisan_store.html" class="nav-link" data-en="Artisan Store" data-hi="कारीगर स्टोर">Artisan Store</a>
+      </nav>
+      <div class="header-actions">
+        <button id="dynamic-lang-toggle" type="button" class="lang-pill">हिंदी</button>
+        <div id="header-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="supabase-config-banner" class="config-banner hidden" role="status">
+        <span data-banner-text></span>
+      </div>
+
+      <section class="section">
+        <span class="eyebrow" data-en="Published Craft Listings" data-hi="प्रकाशित शिल्प सूची">Published Craft Listings</span>
+        <h1 data-en="Browse handmade crafts from artisans" data-hi="कारीगरों के हस्तनिर्मित उत्पाद देखें">Browse handmade crafts from artisans</h1>
+        <p class="lead" data-en="Explore published catalogue items with structured details, prices in INR, and public artisan store views. Online checkout and payment processing are outside the current scope." data-hi="प्रकाशित उत्पादों का नाम, विवरण, मूल्य (₹) और कारीगर का सार्वजनिक स्टोर देखें। ऑनलाइन भुगतान और चेकआउट वर्तमान संस्करण में शामिल नहीं है।">
+          Explore published catalogue items with structured details, prices in INR, and public artisan store views. Online checkout and payment processing are outside the current scope.
+        </p>
+
+        <div class="toolbar">
+          <div class="filter-group">
+            <label for="buyer-search" class="sr-only">Search handmade crafts</label>
+            <input
+              id="buyer-search"
+              type="search"
+              class="form-input"
+              data-en="Search by product name, craft, or artisan..."
+              data-hi="उत्पाद, शिल्प या कारीगर के नाम से खोजें..."
+              placeholder="Search by product name, craft, or artisan..."
+            />
+            <label for="buyer-category-filter" class="sr-only">Filter by craft category</label>
+            <select id="buyer-category-filter" class="form-select">
+              <option value="all" data-en="All Categories" data-hi="सभी श्रेणियाँ">All Categories</option>
+              <option value="Handicraft">Handicraft</option>
+              <option value="Pottery & Terracotta">Pottery &amp; Terracotta</option>
+              <option value="Handloom & Textiles">Handloom &amp; Textiles</option>
+              <option value="Embroidery & Chikankari">Embroidery &amp; Chikankari</option>
+              <option value="Wood & Bamboo">Wood &amp; Bamboo</option>
+              <option value="Metal & Brass Craft">Metal &amp; Brass Craft</option>
+              <option value="Folk Art & Painting">Folk Art &amp; Painting</option>
+            </select>
+          </div>
+          <a href="buyer-signup.html" class="btn btn-secondary" data-en="Buyer Sign Up" data-hi="खरीदार साइन अप">Buyer Sign Up</a>
+        </div>
+
+        <div id="buyer-product-grid" class="product-grid" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Kala Nidhi</strong> (SIH26090) — Public Catalogue View</div>
+      <div>Reads only from <code>public_catalogue_listings</code> (published items and non-sensitive artisan display fields).</div>
+    </div>
+  </footer>
+</body>
+</html>

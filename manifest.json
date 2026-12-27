@@ -1,0 +1,10 @@
+{
+  "name": "Kala Nidhi \u2014 Smart Craft Cataloguing",
+  "short_name": "Kala Nidhi",
+  "description": "Bilingual (English/Hindi) digital craft cataloguing platform for rural and marginalised artisans (SIH26090).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#F7F3E8",
+  "theme_color": "#214F3B",
+  "lang": "en"
+}

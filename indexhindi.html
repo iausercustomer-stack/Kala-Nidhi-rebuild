@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>कला निधि — कारीगरों के लिए स्मार्ट शिल्प कैटलॉग</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body data-page="index">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="indexhindi.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">क</span>
+        <span class="brand-text">
+          <span class="brand-title">कला निधि</span>
+          <span class="brand-subtitle">स्मार्ट शिल्प कैटलॉग</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="मुख्य नेविगेशन">
+        <a href="indexhindi.html" class="nav-link" aria-current="page">मुख्य पृष्ठ</a>
+        <a href="buyer.html" class="nav-link">कैटलॉग देखें</a>
+        <a href="artisandashboard.html" class="nav-link">कारीगर कार्यक्षेत्र</a>
+        <a href="artisan_store.html" class="nav-link">कारीगर स्टोर</a>
+      </nav>
+      <div class="header-actions">
+        <a href="index.html" class="lang-pill" lang="en">English</a>
+        <div id="header-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="supabase-config-banner" class="config-banner hidden" role="status">
+        <span data-banner-text></span>
+      </div>
+
+      <section class="hero">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">द्विभाषी डिजिटल शिल्प कैटलॉग</span>
+            <h1>ग्रामीण और वंचित कारीगरों के लिए सरल डिजिटल उत्पाद कैटलॉग।</h1>
+            <p class="lead">
+              कला निधि को इस उद्देश्य से डिज़ाइन किया गया है कि कारीगर अपने हस्तनिर्मित उत्पादों का नाम, विवरण,
+              मूल्य और फ़ोटो हिंदी या अंग्रेज़ी में व्यवस्थित रूप से सहेज सकें, और खरीदार उन्हें आसानी से देख सकें।
+            </p>
+            <div class="btn-row">
+              <a href="signup_hindi.html" class="btn btn-primary">कारीगर पंजीकरण</a>
+              <a href="buyer.html" class="btn btn-accent">खरीदार कैटलॉग देखें</a>
+              <a href="buyer-signup.html" class="btn btn-secondary">खरीदार साइन अप</a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="प्लेटफ़ॉर्म की मुख्य विशेषताएँ">
+            <h2>मोबाइल और डेस्कटॉप ब्राउज़र के लिए सरल डिज़ाइन</h2>
+            <p class="form-hint">
+              हल्का वेब इंटरफ़ेस — किसी भारी ऐप इंस्टॉल की आवश्यकता नहीं।
+            </p>
+            <div class="hero-craft-swatch">
+              <div class="swatch-tile">
+                <strong>व्यवस्थित सूची</strong>
+                <span>उत्पाद का नाम, विवरण, मूल्य (₹), सामग्री और आकार।</span>
+              </div>
+              <div class="swatch-tile">
+                <strong>कैमरा और अपलोड</strong>
+                <span>ब्राउज़र कैमरे से सीधे फ़ोटो लें या डिवाइस से फ़ाइल चुनें।</span>
+              </div>
+              <div class="swatch-tile">
+                <strong>हिंदी और अंग्रेज़ी</strong>
+                <span>दोनों भाषाओं में पृष्ठ और MyMemory अनुवाद सहायता।</span>
+              </div>
+              <div class="swatch-tile">
+                <strong>वॉइस सहायता</strong>
+                <span>समर्थित ब्राउज़र में बोलकर लिखने और सुनने की सुविधा।</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="journeys-hi-heading">
+        <h2 id="journeys-hi-heading">अपनी भूमिका चुनें</h2>
+        <div class="grid-2">
+          <article class="card">
+            <h3>कारीगरों के लिए</h3>
+            <p>
+              अपना कारीगर खाता बनाएं, हस्तनिर्मित उत्पादों को जोड़ें या संपादित करें, फ़ोटो अपलोड करें,
+              और अपना सार्वजनिक स्टोर पृष्ठ व्यवस्थित रखें।
+            </p>
+            <div class="btn-row">
+              <a href="artisandashboard.html" class="btn btn-primary">कारीगर कार्यक्षेत्र खोलें</a>
+              <a href="login_hindi.html" class="btn btn-secondary">कारीगर लॉग इन</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <h3>खरीदारों और आगंतुकों के लिए</h3>
+            <p>
+              श्रेणी या शब्द के आधार पर प्रकाशित हस्तनिर्मित उत्पाद खोजें, कारीगर का सार्वजनिक स्टोर देखें,
+              और विवरण को हिंदी या अंग्रेज़ी में अनुवाद करें।
+            </p>
+            <div class="btn-row">
+              <a href="buyer.html" class="btn btn-teal">कैटलॉग देखें</a>
+              <a href="buyer-signup.html" class="btn btn-secondary">खरीदार खाता बनाएं</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="sdg-hi-heading">
+        <div class="card-subtle">
+          <h2 id="sdg-hi-heading">उद्देश्यित सामाजिक संरेखण (डिज़ाइन उद्देश्य)</h2>
+          <p class="form-hint">
+            कला निधि एक शैक्षणिक प्रोटोटाइप (SIH26090) है और इसके सतत विकास लक्ष्य (SDG) केवल डिज़ाइन उद्देश्य के रूप में प्रस्तुत हैं:
+          </p>
+          <div class="grid-2">
+            <div>
+              <strong>SDG 8 और SDG 10 (मुख्य उद्देश्य)</strong>
+              <p>कारीगरों को अपने हस्तशिल्प को ऑनलाइन प्रस्तुत करने में सहायता और भाषा की बाधा को कम करने का प्रयास।</p>
+            </div>
+            <div>
+              <strong>SDG 9 और SDG 12 (सहायक उद्देश्य)</strong>
+              <p>ग्रामीण शिल्प कैटलॉग के लिए हल्की वेब तकनीक और स्पष्ट उत्पाद जानकारी का उपयोग।</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong>कला निधि</strong> — वंचित कारीगरों के लिए स्मार्ट कैटलॉग वेब ऐप (SIH26090, टीम KALA_NIDHI_C6K9)
+      </div>
+      <div>
+        BBDITM, लखनऊ (AKTU से संबद्ध) • केवल डिजिटल कैटलॉग (ऑनलाइन भुगतान या चेकआउट शामिल नहीं)।
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

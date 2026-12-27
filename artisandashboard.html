@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artisan Workspace — Kala Nidhi</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body data-page="artisandashboard">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">क</span>
+        <span class="brand-text">
+          <span class="brand-title" data-en="Kala Nidhi" data-hi="कला निधि">Kala Nidhi</span>
+          <span class="brand-subtitle" data-en="Artisan Workspace" data-hi="कारीगर कार्यक्षेत्र">Artisan Workspace</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link" data-en="Home" data-hi="मुख्य पृष्ठ">Home</a>
+        <a href="buyer.html" class="nav-link" data-en="Browse Catalogue" data-hi="कैटलॉग देखें">Browse Catalogue</a>
+        <a href="artisandashboard.html" class="nav-link" aria-current="page" data-en="Artisan Workspace" data-hi="कारीगर कार्यक्षेत्र">Artisan Workspace</a>
+        <a href="artisan_store.html" class="nav-link" data-en="My Store View" data-hi="मेरा स्टोर">My Store View</a>
+      </nav>
+      <div class="header-actions">
+        <button id="dynamic-lang-toggle" type="button" class="lang-pill">हिंदी</button>
+        <div id="header-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="supabase-config-banner" class="config-banner hidden" role="status">
+        <span data-banner-text></span>
+      </div>
+
+      <section class="section">
+        <span class="eyebrow" data-en="Artisan Catalogue Management" data-hi="कारीगर कैटलॉग प्रबंधन">Artisan Catalogue Management</span>
+        <h1 data-en="Artisan Product Workspace" data-hi="कारीगर उत्पाद कार्यक्षेत्र">Artisan Product Workspace</h1>
+        <p class="lead" data-en="Add, edit, and organise your handmade craft listings. Capture photographs with your camera or upload an image file, and use optional voice dictation or MyMemory translation." data-hi="अपने हस्तनिर्मित उत्पादों को जोड़ें, संपादित करें और व्यवस्थित रखें। कैमरे से फ़ोटो लें या फ़ाइल अपलोड करें, और वैकल्पिक बोलकर लिखने या अनुवाद सहायता का उपयोग करें।">
+          Add, edit, and organise your handmade craft listings. Capture photographs with your camera or upload an image file, and use optional voice dictation or MyMemory translation.
+        </p>
+
+        <div id="dashboard-guard" class="alert hidden" role="alert"></div>
+
+        <div id="dashboard-workspace" class="workspace-grid">
+          <!-- Left Column: Product Entry & Edit Form -->
+          <section class="card" aria-labelledby="product-form-heading">
+            <h2 id="product-form-heading" data-en="Add or Edit Product" data-hi="उत्पाद जोड़ें या संपादित करें">Add or Edit Product</h2>
+            <div id="product-form-status" class="alert hidden" role="alert"></div>
+            <div id="translate-fields-status" class="alert hidden" role="status"></div>
+            <p id="voice-status" class="form-hint" aria-live="polite"></p>
+
+            <form id="product-form" novalidate>
+              <div class="form-group">
+                <div class="form-label">
+                  <label for="product-title" data-en="Product name *" data-hi="उत्पाद का नाम *">Product name *</label>
+                  <button id="voice-title-btn" type="button" class="voice-btn" aria-pressed="false" data-en="Voice Input" data-hi="बोलकर लिखें">Voice Input</button>
+                </div>
+                <input id="product-title" name="title" type="text" class="form-input" required minlength="2" maxlength="140" placeholder="e.g., Hand-painted Terracotta Diya Set" />
+              </div>
+
+              <div class="form-group">
+                <div class="form-label">
+                  <label for="product-description" data-en="Description *" data-hi="विवरण *">Description *</label>
+                  <button id="voice-desc-btn" type="button" class="voice-btn" aria-pressed="false" data-en="Voice Input" data-hi="बोलकर लिखें">Voice Input</button>
+                </div>
+                <textarea id="product-description" name="description" class="form-textarea" required minlength="10" maxlength="2000" placeholder="Describe the craft technique, finish, and care details (at least 10 characters)..."></textarea>
+              </div>
+
+              <div class="btn-row" style="margin-bottom: 1rem;">
+                <button id="translate-fields-btn" type="button" class="btn btn-secondary btn-sm" data-en="Translate Name &amp; Description (MyMemory)" data-hi="नाम और विवरण अनुवाद करें (MyMemory)">Translate Name &amp; Description (MyMemory)</button>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="product-price" class="form-label" data-en="Price (INR ₹) *" data-hi="मूल्य (₹) *">Price (INR ₹) *</label>
+                  <input id="product-price" name="price" type="number" class="form-input" required min="0" max="10000000" step="0.01" placeholder="450" />
+                </div>
+
+                <div class="form-group">
+                  <label for="product-category" class="form-label" data-en="Category" data-hi="श्रेणी">Category</label>
+                  <select id="product-category" name="category" class="form-select">
+                    <option value="Handicraft">Handicraft</option>
+                    <option value="Pottery & Terracotta">Pottery &amp; Terracotta</option>
+                    <option value="Handloom & Textiles">Handloom &amp; Textiles</option>
+                    <option value="Embroidery & Chikankari">Embroidery &amp; Chikankari</option>
+                    <option value="Wood & Bamboo">Wood &amp; Bamboo</option>
+                    <option value="Metal & Brass Craft">Metal &amp; Brass Craft</option>
+                    <option value="Folk Art & Painting">Folk Art &amp; Painting</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="product-material" class="form-label" data-en="Material (optional)" data-hi="सामग्री (वैकल्पिक)">Material (optional)</label>
+                  <input id="product-material" name="material" type="text" class="form-input" maxlength="100" placeholder="e.g., Natural clay, cotton" />
+                </div>
+
+                <div class="form-group">
+                  <label for="product-dimensions" class="form-label" data-en="Dimensions (optional)" data-hi="आकार / माप (वैकल्पिक)">Dimensions (optional)</label>
+                  <input id="product-dimensions" name="dimensions" type="text" class="form-input" maxlength="80" placeholder="e.g., 15 cm × 10 cm" />
+                </div>
+              </div>
+
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="product-lang" class="form-label" data-en="Listing language" data-hi="सूची की भाषा">Listing language</label>
+                  <select id="product-lang" name="language_code" class="form-select">
+                    <option value="en">English (en)</option>
+                    <option value="hi">Hindi (hi)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="product-status" class="form-label" data-en="Visibility" data-hi="दृश्यता">Visibility</label>
+                  <select id="product-status" name="status" class="form-select">
+                    <option value="published">Published (Visible to buyers)</option>
+                    <option value="draft">Draft (Only visible to you)</option>
+                    <option value="archived">Archived</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <span class="form-label" data-en="Product photograph (JPEG, PNG, or WebP, max 5 MB)" data-hi="उत्पाद फ़ोटो (JPEG, PNG, या WebP, अधिकतम 5 MB)">Product photograph (JPEG, PNG, or WebP, max 5 MB)</span>
+                <div class="camera-panel">
+                  <div id="camera-status" class="alert hidden" role="status"></div>
+
+                  <div class="btn-row">
+                    <button id="open-camera-btn" type="button" class="btn btn-teal btn-sm" data-en="Open Camera" data-hi="कैमरा खोलें">Open Camera</button>
+                    <button id="capture-photo-btn" type="button" class="btn btn-accent btn-sm hidden" data-en="Capture Photo" data-hi="फ़ोटो खींचें">Capture Photo</button>
+                    <button id="close-camera-btn" type="button" class="btn btn-secondary btn-sm hidden" data-en="Close Camera" data-hi="कैमरा बंद करें">Close Camera</button>
+                  </div>
+
+                  <div id="camera-preview-box" class="camera-preview-box hidden">
+                    <video id="camera-video" playsinline muted></video>
+                  </div>
+
+                  <div style="margin-top: 0.85rem;">
+                    <label for="product-image-file" class="form-hint" data-en="Or choose a photo file from your device:" data-hi="या अपने डिवाइस से फ़ोटो फ़ाइल चुनें:">Or choose a photo file from your device:</label>
+                    <input id="product-image-file" type="file" accept="image/jpeg,image/png,image/webp" class="form-input" style="margin-top: 0.35rem;" />
+                  </div>
+
+                  <div id="image-preview-wrap" class="image-preview-wrap hidden">
+                    <img id="image-preview-thumb" class="image-preview-thumb" alt="Selected product preview" />
+                    <span id="image-preview-name" class="form-hint"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary" data-en="Save Product" data-hi="उत्पाद सहेजें">Save Product</button>
+                <button id="cancel-edit-btn" type="button" class="btn btn-secondary hidden" data-en="Cancel Edit" data-hi="संपादन रद्द करें">Cancel Edit</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Right Column: Artisan's Existing Catalogue Entries -->
+          <section aria-labelledby="my-listings-heading">
+            <h2 id="my-listings-heading" data-en="My Catalogue Listings" data-hi="मेरे कैटलॉग उत्पाद">My Catalogue Listings</h2>
+            <div id="artisan-product-list" class="product-grid" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Kala Nidhi</strong> (SIH26090) — Artisan Workspace</div>
+      <div>Row-Level Security ensures artisans can only create, edit, or delete their own listings.</div>
+    </div>
+  </footer>
+</body>
+</html>

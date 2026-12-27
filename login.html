@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Kala Nidhi</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body data-page="login">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">क</span>
+        <span class="brand-text">
+          <span class="brand-title">Kala Nidhi</span>
+          <span class="brand-subtitle">Smart Craft Cataloguing</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="buyer.html" class="nav-link">Browse Catalogue</a>
+        <a href="artisandashboard.html" class="nav-link">Artisan Workspace</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login_hindi.html" class="lang-pill" lang="hi">हिंदी</a>
+        <div id="header-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="supabase-config-banner" class="config-banner hidden" role="status">
+        <span data-banner-text></span>
+      </div>
+
+      <section class="card auth-card" aria-labelledby="login-heading">
+        <span class="eyebrow">Account Access</span>
+        <h1 id="login-heading">Sign in to Kala Nidhi</h1>
+        <p class="form-hint">
+          Artisans are redirected to the Artisan Workspace; buyers are redirected to the Browse Catalogue page.
+        </p>
+
+        <div id="auth-status" class="alert hidden" role="alert"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-email" class="form-label">Email address</label>
+            <input id="login-email" name="email" type="email" class="form-input" autocomplete="email" required placeholder="artisan@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password" class="form-label">Password</label>
+            <input id="login-password" name="password" type="password" class="form-input" autocomplete="current-password" required minlength="6" placeholder="Enter your password" />
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Sign In</button>
+            <a href="signup.html" class="btn btn-secondary">Create Artisan Account</a>
+          </div>
+        </form>
+
+        <p class="form-hint" style="margin-top: 1.25rem;">
+          Looking for a buyer account? <a href="buyer-signup.html">Sign up as a buyer</a>.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Kala Nidhi</strong> (SIH26090)</div>
+      <div>Secured with Supabase Authentication and PostgreSQL Row-Level Security.</div>
+    </div>
+  </footer>
+</body>
+</html>

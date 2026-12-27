@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — Kala Nidhi</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body data-page="signup">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">क</span>
+        <span class="brand-text">
+          <span class="brand-title">Kala Nidhi</span>
+          <span class="brand-subtitle">Smart Craft Cataloguing</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="buyer.html" class="nav-link">Browse Catalogue</a>
+        <a href="artisandashboard.html" class="nav-link">Artisan Workspace</a>
+      </nav>
+      <div class="header-actions">
+        <a href="signup_hindi.html" class="lang-pill" lang="hi">हिंदी</a>
+        <div id="header-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="supabase-config-banner" class="config-banner hidden" role="status">
+        <span data-banner-text></span>
+      </div>
+
+      <section class="card auth-card" aria-labelledby="signup-heading">
+        <span class="eyebrow">New Account</span>
+        <h1 id="signup-heading">Create your Kala Nidhi account</h1>
+        <p class="form-hint">
+          Choose Artisan to build your handmade product catalogue, or Buyer to browse with an account. Account role is locked at registration for security.
+        </p>
+
+        <div id="auth-status" class="alert hidden" role="alert"></div>
+
+        <form id="signup-form" novalidate>
+          <div class="form-group">
+            <label for="signup-name" class="form-label">Full name or craft studio name</label>
+            <input id="signup-name" name="display_name" type="text" class="form-input" required minlength="2" maxlength="100" placeholder="e.g., Meera Devi Terracotta Studio" />
+          </div>
+
+          <div class="form-group">
+            <label for="signup-role" class="form-label">Account role</label>
+            <select id="signup-role" name="role" class="form-select">
+              <option value="artisan" selected>Artisan (Create &amp; manage craft catalogue)</option>
+              <option value="buyer">Buyer (Browse published crafts)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-craft" class="form-label">Craft specialty (optional)</label>
+            <input id="signup-craft" name="craft_specialty" type="text" class="form-input" maxlength="100" placeholder="e.g., Chikankari, Terracotta Pottery, Handloom" />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="signup-city" class="form-label">Village or city (optional)</label>
+              <input id="signup-city" name="village_or_city" type="text" class="form-input" maxlength="80" placeholder="e.g., Lucknow" />
+            </div>
+            <div class="form-group">
+              <label for="signup-state" class="form-label">State (optional)</label>
+              <input id="signup-state" name="state_region" type="text" class="form-input" maxlength="80" placeholder="e.g., Uttar Pradesh" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-email" class="form-label">Email address</label>
+            <input id="signup-email" name="email" type="email" class="form-input" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="signup-password" class="form-label">Password (minimum 6 characters)</label>
+            <input id="signup-password" name="password" type="password" class="form-input" autocomplete="new-password" required minlength="6" placeholder="Create a password" />
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Create Account</button>
+            <a href="login.html" class="btn btn-secondary">Already have an account? Sign In</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Kala Nidhi</strong> (SIH26090)</div>
+      <div>Only non-sensitive display details are shown publicly to buyers.</div>
+    </div>
+  </footer>
+</body>
+</html>

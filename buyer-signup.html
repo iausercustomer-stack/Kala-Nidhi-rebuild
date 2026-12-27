@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyer Sign Up — Kala Nidhi</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body data-page="signup">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">क</span>
+        <span class="brand-text">
+          <span class="brand-title" data-en="Kala Nidhi" data-hi="कला निधि">Kala Nidhi</span>
+          <span class="brand-subtitle" data-en="Buyer Registration" data-hi="खरीदार पंजीकरण">Buyer Registration</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link" data-en="Home" data-hi="मुख्य पृष्ठ">Home</a>
+        <a href="buyer.html" class="nav-link" data-en="Browse Catalogue" data-hi="कैटलॉग देखें">Browse Catalogue</a>
+        <a href="login.html" class="nav-link" data-en="Sign In" data-hi="लॉग इन">Sign In</a>
+      </nav>
+      <div class="header-actions">
+        <button id="dynamic-lang-toggle" type="button" class="lang-pill">हिंदी</button>
+        <div id="header-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="supabase-config-banner" class="config-banner hidden" role="status">
+        <span data-banner-text></span>
+      </div>
+
+      <section class="card auth-card" aria-labelledby="buyer-signup-heading">
+        <span class="eyebrow" data-en="Buyer Account" data-hi="खरीदार खाता">Buyer Account</span>
+        <h1 id="buyer-signup-heading" data-en="Create a buyer account" data-hi="खरीदार खाता बनाएं">Create a buyer account</h1>
+        <p class="form-hint" data-en="Register as a buyer to browse published handmade craft catalogues with an authenticated session and access the guided Need Help? assistant." data-hi="प्रकाशित हस्तशिल्प कैटलॉग देखने और सहायता मार्गदर्शक उपयोग करने के लिए खरीदार के रूप में पंजीकरण करें।">
+          Register as a buyer to browse published handmade craft catalogues with an authenticated session and access the guided Need Help? assistant.
+        </p>
+
+        <div id="auth-status" class="alert hidden" role="alert"></div>
+
+        <form id="signup-form" novalidate>
+          <input type="hidden" name="role" value="buyer" />
+
+          <div class="form-group">
+            <label for="buyer-name" class="form-label" data-en="Full name" data-hi="पूरा नाम">Full name</label>
+            <input id="buyer-name" name="display_name" type="text" class="form-input" required minlength="2" maxlength="100" placeholder="Your name" />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="buyer-city" class="form-label" data-en="City (optional)" data-hi="शहर (वैकल्पिक)">City (optional)</label>
+              <input id="buyer-city" name="village_or_city" type="text" class="form-input" maxlength="80" placeholder="e.g., Lucknow" />
+            </div>
+            <div class="form-group">
+              <label for="buyer-state" class="form-label" data-en="State (optional)" data-hi="राज्य (वैकल्पिक)">State (optional)</label>
+              <input id="buyer-state" name="state_region" type="text" class="form-input" maxlength="80" placeholder="e.g., Uttar Pradesh" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="buyer-email" class="form-label" data-en="Email address" data-hi="ईमेल पता">Email address</label>
+            <input id="buyer-email" name="email" type="email" class="form-input" autocomplete="email" required placeholder="buyer@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="buyer-password" class="form-label" data-en="Password (minimum 6 characters)" data-hi="पासवर्ड (कम से कम 6 अक्षर)">Password (minimum 6 characters)</label>
+            <input id="buyer-password" name="password" type="password" class="form-input" autocomplete="new-password" required minlength="6" placeholder="Create a password" />
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-teal" data-en="Create Buyer Account" data-hi="खरीदार खाता बनाएं">Create Buyer Account</button>
+            <a href="login.html" class="btn btn-secondary" data-en="Sign In" data-hi="लॉग इन">Sign In</a>
+          </div>
+        </form>
+
+        <p class="form-hint" style="margin-top: 1.25rem;">
+          <span data-en="Are you an artisan?" data-hi="क्या आप कारीगर हैं?">Are you an artisan?</span>
+          <a href="signup.html" data-en="Register as an artisan instead" data-hi="कारीगर पंजीकरण पर जाएँ">Register as an artisan instead</a>.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Kala Nidhi</strong> (SIH26090)</div>
+      <div>Buyer accounts cannot modify artisan catalogues (enforced via PostgreSQL RLS).</div>
+    </div>
+  </footer>
+</body>
+</html>

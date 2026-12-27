@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artisan Store — Kala Nidhi</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body data-page="artisan_store">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">क</span>
+        <span class="brand-text">
+          <span class="brand-title" data-en="Kala Nidhi" data-hi="कला निधि">Kala Nidhi</span>
+          <span class="brand-subtitle" data-en="Artisan Storefront" data-hi="कारीगर स्टोर">Artisan Storefront</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-link" data-en="Home" data-hi="मुख्य पृष्ठ">Home</a>
+        <a href="buyer.html" class="nav-link" data-en="Browse Catalogue" data-hi="कैटलॉग देखें">Browse Catalogue</a>
+        <a href="artisandashboard.html" class="nav-link" data-en="Artisan Workspace" data-hi="कारीगर कार्यक्षेत्र">Artisan Workspace</a>
+        <a href="artisan_store.html" class="nav-link" aria-current="page" data-en="Artisan Store" data-hi="कारीगर स्टोर">Artisan Store</a>
+      </nav>
+      <div class="header-actions">
+        <button id="dynamic-lang-toggle" type="button" class="lang-pill">हिंदी</button>
+        <div id="header-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="supabase-config-banner" class="config-banner hidden" role="status">
+        <span data-banner-text></span>
+      </div>
+
+      <section class="hero" id="store-artisan-header">
+        <span class="eyebrow" data-en="Public Artisan Store" data-hi="सार्वजनिक कारीगर स्टोर">Public Artisan Store</span>
+        <h1 data-en="Artisan Craft Catalogue" data-hi="कारीगर शिल्प कैटलॉग">Artisan Craft Catalogue</h1>
+        <p class="lead" data-en="Displays published handmade products and public-safe artisan details only. Open a store via ?artisan=<id> from the buyer catalogue or sign in as an artisan to preview your own store." data-hi="यहाँ केवल प्रकाशित हस्तनिर्मित उत्पाद और कारीगर की सार्वजनिक जानकारी दिखती है। खरीदार कैटलॉग से किसी कारीगर का स्टोर चुनें या अपना स्टोर देखने के लिए लॉग इन करें।">
+          Displays published handmade products and public-safe artisan details only. Open a store via ?artisan=&lt;id&gt; from the buyer catalogue or sign in as an artisan to preview your own store.
+        </p>
+      </section>
+
+      <section class="section" aria-labelledby="store-catalogue-heading">
+        <div class="toolbar">
+          <h2 id="store-catalogue-heading" data-en="Published Handmade Listings" data-hi="प्रकाशित हस्तनिर्मित उत्पाद">Published Handmade Listings</h2>
+          <a href="buyer.html" class="btn btn-secondary" data-en="Back to All Crafts" data-hi="सभी उत्पादों पर वापस जाएँ">Back to All Crafts</a>
+        </div>
+        <div id="store-product-grid" class="product-grid" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>Kala Nidhi</strong> (SIH26090) — Public Artisan Store</div>
+      <div>Powered by read-only <code>public_artisan_profiles</code> and <code>public_catalogue_listings</code> views.</div>
+    </div>
+  </footer>
+</body>
+</html>

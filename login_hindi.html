@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>लॉग इन — कला निधि</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body data-page="login">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="indexhindi.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">क</span>
+        <span class="brand-text">
+          <span class="brand-title">कला निधि</span>
+          <span class="brand-subtitle">स्मार्ट शिल्प कैटलॉग</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="मुख्य नेविगेशन">
+        <a href="indexhindi.html" class="nav-link">मुख्य पृष्ठ</a>
+        <a href="buyer.html" class="nav-link">कैटलॉग देखें</a>
+        <a href="artisandashboard.html" class="nav-link">कारीगर कार्यक्षेत्र</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="lang-pill" lang="en">English</a>
+        <div id="header-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="supabase-config-banner" class="config-banner hidden" role="status">
+        <span data-banner-text></span>
+      </div>
+
+      <section class="card auth-card" aria-labelledby="login-hi-heading">
+        <span class="eyebrow">खाता प्रवेश</span>
+        <h1 id="login-hi-heading">कला निधि में लॉग इन करें</h1>
+        <p class="form-hint">
+          कारीगर सीधे कारीगर कार्यक्षेत्र में और खरीदार कैटलॉग पृष्ठ पर पहुँचेंगे।
+        </p>
+
+        <div id="auth-status" class="alert hidden" role="alert"></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label for="login-email-hi" class="form-label">ईमेल पता</label>
+            <input id="login-email-hi" name="email" type="email" class="form-input" autocomplete="email" required placeholder="artisan@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="login-password-hi" class="form-label">पासवर्ड</label>
+            <input id="login-password-hi" name="password" type="password" class="form-input" autocomplete="current-password" required minlength="6" placeholder="अपना पासवर्ड दर्ज करें" />
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">लॉग इन करें</button>
+            <a href="signup_hindi.html" class="btn btn-secondary">नया कारीगर खाता बनाएं</a>
+          </div>
+        </form>
+
+        <p class="form-hint" style="margin-top: 1.25rem;">
+          खरीदार खाता बनाना चाहते हैं? <a href="buyer-signup.html">खरीदार पंजीकरण पृष्ठ खोलें</a>।
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>कला निधि</strong> (SIH26090)</div>
+      <div>Supabase Authentication और PostgreSQL Row-Level Security द्वारा सुरक्षित।</div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>साइन अप — कला निधि</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="supabase-config.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body data-page="signup">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="indexhindi.html" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">क</span>
+        <span class="brand-text">
+          <span class="brand-title">कला निधि</span>
+          <span class="brand-subtitle">स्मार्ट शिल्प कैटलॉग</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="मुख्य नेविगेशन">
+        <a href="indexhindi.html" class="nav-link">मुख्य पृष्ठ</a>
+        <a href="buyer.html" class="nav-link">कैटलॉग देखें</a>
+        <a href="artisandashboard.html" class="nav-link">कारीगर कार्यक्षेत्र</a>
+      </nav>
+      <div class="header-actions">
+        <a href="signup.html" class="lang-pill" lang="en">English</a>
+        <div id="header-auth-slot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div id="supabase-config-banner" class="config-banner hidden" role="status">
+        <span data-banner-text></span>
+      </div>
+
+      <section class="card auth-card" aria-labelledby="signup-hi-heading">
+        <span class="eyebrow">नया खाता</span>
+        <h1 id="signup-hi-heading">कला निधि खाता बनाएं</h1>
+        <p class="form-hint">
+          अपना हस्तशिल्प कैटलॉग बनाने के लिए कारीगर चुनें, या कैटलॉग देखने के लिए खरीदार चुनें। सुरक्षा हेतु भूमिका पंजीकरण के बाद बदली नहीं जा सकती।
+        </p>
+
+        <div id="auth-status" class="alert hidden" role="alert"></div>
+
+        <form id="signup-form" novalidate>
+          <div class="form-group">
+            <label for="signup-name-hi" class="form-label">पूरा नाम या शिल्प स्टूडियो का नाम</label>
+            <input id="signup-name-hi" name="display_name" type="text" class="form-input" required minlength="2" maxlength="100" placeholder="उदा., मीरा देवी मिट्टी शिल्प" />
+          </div>
+
+          <div class="form-group">
+            <label for="signup-role-hi" class="form-label">खाता भूमिका</label>
+            <select id="signup-role-hi" name="role" class="form-select">
+              <option value="artisan" selected>कारीगर (उत्पाद कैटलॉग बनाएं और प्रबंधित करें)</option>
+              <option value="buyer">खरीदार (प्रकाशित शिल्प देखें)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-craft-hi" class="form-label">शिल्प विशेषता (वैकल्पिक)</label>
+            <input id="signup-craft-hi" name="craft_specialty" type="text" class="form-input" maxlength="100" placeholder="उदा., चिकनकारी, टेराकोटा, हथकरघा" />
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="signup-city-hi" class="form-label">गाँव या शहर (वैकल्पिक)</label>
+              <input id="signup-city-hi" name="village_or_city" type="text" class="form-input" maxlength="80" placeholder="उदा., लखनऊ" />
+            </div>
+            <div class="form-group">
+              <label for="signup-state-hi" class="form-label">राज्य (वैकल्पिक)</label>
+              <input id="signup-state-hi" name="state_region" type="text" class="form-input" maxlength="80" placeholder="उदा., उत्तर प्रदेश" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="signup-email-hi" class="form-label">ईमेल पता</label>
+            <input id="signup-email-hi" name="email" type="email" class="form-input" autocomplete="email" required placeholder="you@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="signup-password-hi" class="form-label">पासवर्ड (कम से कम 6 अक्षर)</label>
+            <input id="signup-password-hi" name="password" type="password" class="form-input" autocomplete="new-password" required minlength="6" placeholder="पासवर्ड बनाएं" />
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">खाता बनाएं</button>
+            <a href="login_hindi.html" class="btn btn-secondary">पहले से खाता है? लॉग इन करें</a>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><strong>कला निधि</strong> (SIH26090)</div>
+      <div>खरीदारों को केवल गैर-संवेदनशील सार्वजनिक नाम और शिल्प जानकारी दिखाई जाती है।</div>
+    </div>
+  </footer>
+</body>
+</html>
