@@ -10,8 +10,8 @@
  *   secrets into this file or any other client-side asset.
  */
 window.KALA_NIDHI_CONFIG = {
-  SUPABASE_URL: "https://YOUR_PROJECT_REF.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY",
+  SUPABASE_URL: "https://dwvpjezegcuoqwnwoavk.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_IHfZIpjm0N8hjxNbP5Z1tw_cd4v7XgQ",
   STORAGE_BUCKET: "product-images",
   MAX_IMAGE_BYTES: 5 * 1024 * 1024, // 5 MiB
   ALLOWED_IMAGE_TYPES: ["image/jpeg", "image/png", "image/webp"],
