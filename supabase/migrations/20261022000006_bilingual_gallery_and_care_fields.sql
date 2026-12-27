@@ -22,31 +22,33 @@ ALTER TABLE public.products
     ADD CONSTRAINT products_images_array_check
         CHECK (jsonb_typeof(images) = 'array' AND jsonb_array_length(images) <= 4);
 
-CREATE OR REPLACE VIEW public.public_catalogue_listings AS
+DROP VIEW IF EXISTS public.public_catalogue_listings;
+
+CREATE VIEW public.public_catalogue_listings AS
 SELECT
     pr.id,
     pr.artisan_id,
     pr.title,
-    pr.title_hi,
     pr.description,
-    pr.description_hi,
     pr.price,
     pr.currency,
     pr.category,
     pr.material,
     pr.dimensions,
-    pr.care_instructions,
     pr.language_code,
     pr.image_path,
     pr.image_url,
-    pr.images,
     pr.status,
     pr.created_at,
     pr.updated_at,
     ap.display_name AS artisan_name,
     ap.craft_specialty AS artisan_craft_specialty,
     ap.village_or_city AS artisan_village_or_city,
-    ap.state_region AS artisan_state_region
+    ap.state_region AS artisan_state_region,
+    pr.title_hi,
+    pr.description_hi,
+    pr.care_instructions,
+    pr.images
 FROM public.products pr
 JOIN public.public_artisan_profiles ap
     ON ap.id = pr.artisan_id

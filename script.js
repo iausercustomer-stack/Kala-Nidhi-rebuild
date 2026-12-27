@@ -18,8 +18,8 @@
 
   const CONFIG = Object.assign(
     {
-      SUPABASE_URL: "https://YOUR_PROJECT_REF.supabase.co",
-      SUPABASE_ANON_KEY: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY",
+      SUPABASE_URL: "https://dwvpjezegcuoqwnwoavk.supabase.co",
+      SUPABASE_ANON_KEY: "sb_publishable_IHfZIpjm0N8hjxNbP5Z1tw_cd4v7XgQ",
       STORAGE_BUCKET: "product-images",
       MAX_IMAGE_BYTES: 5 * 1024 * 1024,
       ALLOWED_IMAGE_TYPES: ["image/jpeg", "image/png", "image/webp"],
@@ -343,6 +343,9 @@
    * 1. Centralized Supabase Client Initialization
    * ---------------------------------------------------------------------- */
   function initSupabaseClient() {
+    if (window.KALA_NIDHI_CONFIG && typeof window.KALA_NIDHI_CONFIG === "object") {
+      Object.assign(CONFIG, window.KALA_NIDHI_CONFIG);
+    }
     const url = String(CONFIG.SUPABASE_URL || "").trim();
     const key = String(CONFIG.SUPABASE_ANON_KEY || "").trim();
     const isPlaceholder =
@@ -400,11 +403,15 @@
           .select("id, display_name, role, preferred_language, craft_specialty, village_or_city, state_region, bio")
           .eq("id", STATE.session.user.id)
           .maybeSingle();
+        const meta = (STATE.session.user && STATE.session.user.user_metadata) || {};
         STATE.profile = profileRow || {
           id: STATE.session.user.id,
-          display_name: STATE.session.user.email || "User",
-          role: "buyer",
-          preferred_language: STATE.lang
+          display_name: meta.display_name || STATE.session.user.email || "User",
+          role: meta.role === "artisan" ? "artisan" : "buyer",
+          preferred_language: meta.preferred_language || STATE.lang,
+          craft_specialty: meta.craft_specialty || "",
+          village_or_city: meta.village_or_city || "",
+          state_region: meta.state_region || ""
         };
       }
     } catch (_) {
@@ -880,10 +887,20 @@
   /* ------------------------------------------------------------------------
    * 7. Page Controllers: Auth, Artisan Dashboard, Store, Buyer
    * ---------------------------------------------------------------------- */
+  function getAuthRedirectUrl(targetPage) {
+    try {
+      const base = window.location.origin + window.location.pathname.replace(/[^/]*$/, "");
+      return base + (targetPage || "login.html");
+    } catch (_) {
+      return undefined;
+    }
+  }
+
   function initLoginPage() {
     const form = document.getElementById("login-form");
     const statusEl = document.getElementById("auth-status");
-    if (!form) return;
+    if (!form || form.dataset.bound === "1") return;
+    form.dataset.bound = "1";
 
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
@@ -901,26 +918,78 @@
         return;
       }
       if (!STATE.configured || !STATE.supabase) {
-        showAlert(statusEl, "warn", t("setupBanner"));
+        initSupabaseClient();
+      }
+      if (!STATE.configured || !STATE.supabase) {
+        showAlert(
+          statusEl,
+          "warn",
+          !window.supabase
+            ? "Could not load the Supabase client library. Please check your internet connection and refresh."
+            : t("setupBanner")
+        );
         return;
       }
 
       const submitBtn = form.querySelector('button[type="submit"]');
-      if (submitBtn) submitBtn.disabled = true;
+      const origLabel = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = STATE.lang === "hi" ? "लॉग इन हो रहा है..." : "Signing in...";
+      }
 
       try {
         const { data, error } = await STATE.supabase.auth.signInWithPassword({ email, password });
         if (error) {
-          showAlert(statusEl, "error", error.message);
+          const msg = String(error.message || "Sign-in failed.");
+          if (msg.toLowerCase().includes("email not confirmed")) {
+            showAlert(
+              statusEl,
+              "warn",
+              STATE.lang === "hi"
+                ? "आपका ईमेल अभी सत्यापित नहीं हुआ है। कृपया इनबॉक्स जांचें या नीचे क्लिक करके सत्यापन लिंक फिर से भेजें।"
+                : "Your email is not confirmed yet. Please check your inbox (and spam folder) or resend the confirmation email below."
+            );
+            const resendBtn = document.createElement("button");
+            resendBtn.type = "button";
+            resendBtn.className = "btn btn-secondary btn-sm";
+            resendBtn.style.marginTop = "8px";
+            resendBtn.style.display = "block";
+            resendBtn.textContent = STATE.lang === "hi" ? "सत्यापन ईमेल फिर से भेजें" : "Resend Confirmation Email";
+            resendBtn.addEventListener("click", async function () {
+              resendBtn.disabled = true;
+              try {
+                const res = await STATE.supabase.auth.resend({
+                  type: "signup",
+                  email: email,
+                  options: { emailRedirectTo: getAuthRedirectUrl("login.html") }
+                });
+                if (res && res.error) {
+                  showAlert(statusEl, "error", res.error.message);
+                } else {
+                  showAlert(statusEl, "success", STATE.lang === "hi" ? "सत्यापन ईमेल फिर से भेज दिया गया है।" : "Confirmation email resent! Please check your inbox.");
+                }
+              } catch (e) {
+                showAlert(statusEl, "error", e.message || "Could not resend email.");
+              }
+            });
+            statusEl.appendChild(resendBtn);
+          } else {
+            showAlert(statusEl, "error", msg);
+          }
           return;
         }
         await loadSessionAndProfile();
-        const role = STATE.profile ? STATE.profile.role : "buyer";
+        const metaRole = data && data.user && data.user.user_metadata ? data.user.user_metadata.role : "";
+        const role = (STATE.profile && STATE.profile.role) || (metaRole === "artisan" ? "artisan" : "buyer");
         window.location.href = role === "artisan" ? "artisandashboard.html" : "buyer.html";
       } catch (err) {
         showAlert(statusEl, "error", err.message || "Sign-in failed.");
       } finally {
-        if (submitBtn) submitBtn.disabled = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origLabel;
+        }
       }
     });
   }
@@ -928,7 +997,8 @@
   function initSignupPage() {
     const form = document.getElementById("signup-form");
     const statusEl = document.getElementById("auth-status");
-    if (!form) return;
+    if (!form || form.dataset.bound === "1") return;
+    form.dataset.bound = "1";
 
     form.addEventListener("submit", async function (event) {
       event.preventDefault();
@@ -956,18 +1026,32 @@
         return;
       }
       if (!STATE.configured || !STATE.supabase) {
-        showAlert(statusEl, "warn", t("setupBanner"));
+        initSupabaseClient();
+      }
+      if (!STATE.configured || !STATE.supabase) {
+        showAlert(
+          statusEl,
+          "warn",
+          !window.supabase
+            ? "Could not load the Supabase client library. Please check your internet connection and refresh."
+            : t("setupBanner")
+        );
         return;
       }
 
       const submitBtn = form.querySelector('button[type="submit"]');
-      if (submitBtn) submitBtn.disabled = true;
+      const origLabel = submitBtn ? submitBtn.textContent : "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = STATE.lang === "hi" ? "खाता बन रहा है..." : "Creating account...";
+      }
 
       try {
         const { data, error } = await STATE.supabase.auth.signUp({
           email,
           password,
           options: {
+            emailRedirectTo: getAuthRedirectUrl("login.html"),
             data: {
               display_name: displayName,
               role: safeRole,
@@ -982,6 +1066,16 @@
           showAlert(statusEl, "error", error.message);
           return;
         }
+        if (data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          showAlert(
+            statusEl,
+            "warn",
+            STATE.lang === "hi"
+              ? "इस ईमेल से खाता पहले से मौजूद है। कृपया साइन इन करें।"
+              : "An account with this email already exists. Please sign in instead."
+          );
+          return;
+        }
         if (data && data.session) {
           await loadSessionAndProfile();
           window.location.href = safeRole === "artisan" ? "artisandashboard.html" : "buyer.html";
@@ -990,15 +1084,18 @@
             statusEl,
             "success",
             STATE.lang === "hi"
-              ? "खाता बन गया है। कृपया अपना ईमेल सत्यापित करें और लॉग इन करें।"
-              : "Account created. Please check your email to confirm your account, then sign in."
+              ? "खाता बन गया है! कृपया अपना ईमेल (और स्पैम फ़ोल्डर) जांचें और लिंक पर क्लिक करके सत्यापित करें, फिर साइन इन करें।"
+              : "Account created! Please check your email (and spam folder) to confirm your account, then sign in."
           );
           form.reset();
         }
       } catch (err) {
         showAlert(statusEl, "error", err.message || "Registration failed.");
       } finally {
-        if (submitBtn) submitBtn.disabled = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origLabel;
+        }
       }
     });
   }
@@ -1672,11 +1769,14 @@
     detectLanguage();
     initSupabaseClient();
     initDynamicLangToggle();
+
+    // Bind auth form handlers immediately so rapid form submissions never trigger a native page reload
+    if (STATE.page === "login") initLoginPage();
+    if (STATE.page === "signup") initSignupPage();
+
     await loadSessionAndProfile();
     initHelpWidget();
 
-    if (STATE.page === "login") initLoginPage();
-    if (STATE.page === "signup") initSignupPage();
     if (STATE.page === "artisandashboard") await initArtisanDashboard();
     if (STATE.page === "buyer") await initBuyerCatalogue();
     if (STATE.page === "artisan_store") await initArtisanStorePage();
